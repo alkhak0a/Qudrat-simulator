@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="محاكي القدرات"><meta name="theme-color" content="#142657">
+<title>محاكي القدرات المطوّر</title>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#17213a;--muted:#68738a;--line:#e4e8f1;--blue:#3657d6;--blue2:#edf1ff;--green:#16845b;--red:#c43d4b;--amber:#a66b00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.75}
+header{background:linear-gradient(120deg,#142657,#3b5de0);color:white;padding:28px 18px 54px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}h1{margin:0;font-size:clamp(25px,4vw,36px)}header p{margin:5px 0 0;color:#e2e8ff}
+main{margin-top:-30px;padding-bottom:45px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 26px #172b6810;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px;align-items:end}
+label{display:block;font-weight:700;margin-bottom:5px}select,input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+button{border:0;border-radius:11px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer;background:var(--blue);color:white}button.secondary{background:var(--blue2);color:var(--blue)}button.danger{background:#fff0f1;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{background:#fff;color:var(--muted);border:1px solid var(--line)}.tab.active{background:var(--blue2);color:var(--blue);border-color:#cbd5ff}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.metric{background:#f7f8fc;border:1px solid var(--line);border-radius:13px;padding:13px}.metric strong{display:block;font-size:25px;color:var(--blue)}.muted,.hint{color:var(--muted);font-size:13px}
+.hidden{display:none!important}.examtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.pill{background:var(--blue2);color:#2c459e;padding:5px 11px;border-radius:30px;font-weight:700;font-size:13px}
+.progress{height:8px;background:#edf0f6;border-radius:20px;overflow:hidden;margin:13px 0}.progress div{height:100%;background:var(--blue);width:0}
+.qtext{font-size:21px;font-weight:700;margin:18px 0}.options{display:grid;gap:10px}.option{display:flex;gap:10px;align-items:center;border:1px solid var(--line);padding:12px;border-radius:12px;cursor:pointer}.option:hover{border-color:#9baaf0;background:#fafbff}.option input{width:auto;accent-color:var(--blue)}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}.actions button{min-width:115px}
+.reviewitem{border-top:1px solid var(--line);padding:14px 0}.good{color:var(--green);font-weight:bold}.bad{color:var(--red);font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.score{font-size:48px;font-weight:900;color:var(--blue);text-align:center}.center{text-align:center}
+footer{text-align:center;color:var(--muted);padding:15px;font-size:12px}
+@media(max-width:560px){.card{padding:15px}.qtext{font-size:18px}.actions button{flex:1}th,td{padding:7px;font-size:12px}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>محاكي اختبار القدرات</h1><p>تدريب متجدد، مؤقت، تصحيح فوري، وتحليل لتطور مستواك.</p></div></header>
+<main class="wrap">
+<section id="home">
+ <div class="card">
+  <div class="tabs"><button class="tab active" data-tab="practice">اختبار جديد</button><button class="tab" data-tab="stats">سجل النتائج</button></div>
+  <div id="practice">
+   <h2 style="margin-top:0">إعداد الاختبار</h2>
+   <div class="grid">
+    <div><label>نوع الأسئلة</label><select id="section"><option value="all">لفظي وكمي</option><option value="quant">كمي فقط</option><option value="verbal">لفظي فقط</option></select></div>
+    <div><label>مستوى الصعوبة</label><select id="difficulty"><option value="mixed">متنوع</option><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">متقدم</option></select></div>
+    <div><label>عدد الأسئلة</label><select id="count"><option>10</option><option selected>20</option><option>30</option><option>40</option><option>60</option></select></div>
+    <div><label>الوقت</label><select id="minutes"><option value="15">15 دقيقة</option><option value="25" selected>25 دقيقة</option><option value="40">40 دقيقة</option><option value="60">60 دقيقة</option></select></div>
+    <button id="start" type="button">ابدأ الاختبار</button>
+   </div>
+   <p class="hint">يُنشئ المحاكي أسئلة رقمية بأرقام متغيرة، ويخلط الأسئلة والخيارات في كل محاولة. المحتوى تدريبي غير رسمي ولا يمثل اختبار قياس الفعلي.</p>
+  </div>
+  <div id="stats" class="hidden">
+   <h2 style="margin-top:0">ملخص أدائك</h2><div class="metrics" id="metrics"></div>
+   <h3>آخر المحاولات</h3><div style="overflow:auto"><table><thead><tr><th>التاريخ</th><th>القسم</th><th>الصعوبة</th><th>النتيجة</th><th>الصحيح</th></tr></thead><tbody id="history"></tbody></table></div>
+   <div class="actions"><button class="danger" id="clearHistory">مسح سجل النتائج</button></div>
+  </div>
+ </div>
+ <div class="card"><h3 style="margin-top:0">كيف تستفيد من المحاكي؟</h3><div class="grid"><div><b>١. اختبر نفسك</b><div class="muted">اختر القسم والوقت وعدد الأسئلة.</div></div><div><b>٢. راجع أخطاءك</b><div class="muted">بعد التسليم ستظهر الإجابات والتفسيرات.</div></div><div><b>٣. تابع تقدمك</b><div class="muted">يحفظ المتصفح نتائجك على هذا الجهاز.</div></div></div></div>
+</section>
+<section id="exam" class="hidden">
+ <div class="card">
+  <div class="examtop"><span class="pill" id="counter"></span><span class="pill" id="timer">25:00</span><span class="pill" id="answered"></span></div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="examtop muted"><span id="kind"></span><span id="difficultyLabel"></span></div>
+  <div class="qtext" id="question"></div><div class="options" id="options"></div>
+  <div class="actions"><button class="secondary" id="prev">السابق</button><button id="next">التالي</button></div>
+ </div>
+ <div class="actions"><button class="danger" id="finish">إنهاء وتسليم</button><span class="hint">تقدر ترجع للأسئلة السابقة وتعدّل إجابتك قبل التسليم.</span></div>
+</section>
+<section id="result" class="hidden">
+ <div class="card center"><h2>نتيجتك</h2><div class="score" id="score"></div><p id="summary"></p><div class="metrics" id="breakdown"></div><div class="actions" style="justify-content:center"><button id="newTest">اختبار جديد</button><button class="secondary" id="homeBtn">الرئيسية والسجل</button></div></div>
+ <div class="card"><h2 style="margin-top:0">مراجعة الأسئلة</h2><div id="review"></div></div>
+</section>
+</main><footer>المحاكي أداة تدريبية مستقلة. لا توجد صلة رسمية بهيئة تقويم التعليم والتدريب.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const verbal=[
+["اختر العلاقة المشابهة: طبيب : مريض","معلم : طالب|كتاب : مكتبة|قلم : ورقة|باب : مفتاح",0,"العلاقة مقدم خدمة ومستفيد منها."],
+["ما مرادف كلمة «وجيز»؟","طويل|مختصر|غامض|قديم",1,"وجيز تعني مختصرًا."],
+["ما ضد كلمة «شاسع»؟","واسع|بعيد|ضيق|مرتفع",2,"شاسع تعني واسعًا، وضدها ضيق."],
+["اختر الكلمة المختلفة:","تفاح|موز|جزر|عنب",2,"الجزر من الخضروات والبقية فواكه."],
+["قلم : كتابة، كما أن فرشاة : ؟","رسم|قراءة|قياس|قص",0,"القلم للكتابة والفرشاة للرسم."],
+["ما معنى «يتوخّى الحذر»؟","يتجاهل الخطر|يطلب المساعدة|يلتزم الحيطة|يسرع في العمل",2,"أي يتحرى السلامة ويتصرف بحيطة."],
+["ساعة : زمن، كما أن ميزان : ؟","طول|كتلة|حرارة|سرعة",1,"الساعة تقيس الزمن والميزان يقيس الكتلة."],
+["ما ضد «الإسراف»؟","التبذير|الاعتدال|الزيادة|الترف",1,"ضد الإسراف الاعتدال."],
+["مفتاح : قفل، كما أن كلمة مرور : ؟","حاسوب|حساب|شاشة|لوحة",1,"كلمة المرور تتيح الدخول إلى الحساب."],
+["ما الكلمة الأقرب إلى «نادر»؟","شائع|قليل الوجود|متكرر|مألوف",1,"النادر قليل الوجود."],
+["بذرة : شجرة، كما أن فكرة : ؟","كتاب|مشروع|قلم|صفحة",1,"الفكرة قد تكون بداية المشروع."],
+["اختر إكمال الجملة: لا يُقاس النجاح بكثرة المحاولات، بل _____","بصعوبة الطريق|بجودة النتائج|بطول الوقت|بكثرة الكلام",1,"المعنى يركز على جودة النتائج."],
+["ما جمع كلمة «قاضٍ»؟","قاضيون|قضاة|قاضيات|قواضٍ",1,"جمع قاضٍ هو قضاة."],
+["أي الكلمات لا تنتمي للمجموعة؟","شتاء|صيف|ربيع|مسطرة",3,"المسطرة أداة، والبقية فصول السنة."],
+["العلم يرفع شأن صاحبه؛ معنى «يرفع» هنا:","يزيد مكانته|يحمله|يؤخره|يمنعه",0,"يرفع شأنه أي يزيد مكانته وقدره."]
+];
+let questions=[],answers={},index=0,remaining=0,timer=null,startedAt=0,config={};
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=rand(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+function qobj(type,diff,q,opts,ans,explain){return {type,diff,q,opts,ans,explain}}
+function numericQuestions(){
+ let out=[];
+ // Generated parameterized quantitative questions: thousands of valid number combinations.
+ for(let i=0;i<90;i++){
+  let a=rand(3,18),b=rand(2,12),correct=a*b,opts=shuffle([correct,correct+a,correct-b,correct+rand(3,9)]);
+  out.push(qobj("quant","easy",`ما ناتج ${a} × ${b}؟`,opts.map(String),String(correct),`نضرب ${a} في ${b} فيكون الناتج ${correct}.`));
+  let base=rand(40,240),pct=[10,15,20,25,30,40,50][rand(0,6)],val=base*pct/100;
+  let pOpts=shuffle([val,val+5,val-5,val+10]);
+  out.push(qobj("quant","medium",`كم يساوي ${pct}% من ${base}؟`,pOpts.map(String),String(val),`نحسب ${base} × ${pct} ÷ 100 = ${val}.`));
+  let x=rand(3,16),delta=rand(2,12),sum=x+delta;
+  let xopts=shuffle([x,x+1,x-1,x+2]);
+  out.push(qobj("quant","easy",`إذا كان س + ${delta} = ${sum}، فما قيمة س؟`,xopts.map(String),String(x),`نطرح ${delta} من ${sum} فنحصل على ${x}.`));
+  let speed=rand(30,100),hours=rand(2,5),dist=speed*hours,spOpts=shuffle([speed,speed+10,speed-10,speed+20]);
+  out.push(qobj("quant","medium",`قطعت سيارة ${dist} كم في ${hours} ساعات. ما متوسط سرعتها؟`,spOpts.map(v=>v+" كم/س"),speed+" كم/س",`السرعة = المسافة ÷ الزمن = ${dist} ÷ ${hours} = ${speed} كم/س.`));
+  let side=rand(3,15),area=side*side,areaOpts=shuffle([area,area+side,area-side,side*4]);
+  out.push(qobj("quant","easy",`ما مساحة مربع طول ضلعه ${side} سم؟`,areaOpts.map(String),String(area),`مساحة المربع = الضلع × نفسه = ${side} × ${side} = ${area} سم².`));
+  let n=rand(4,20),m=n+rand(2,12),avg=(n+m)/2,avgOpts=shuffle([avg,avg+1,avg-1,avg+2]);
+  out.push(qobj("quant","medium",`ما متوسط العددين ${n} و${m}؟`,avgOpts.map(String),String(avg),`المتوسط = (${n} + ${m}) ÷ 2 = ${avg}.`));
+  let c=rand(3,12),unit=rand(4,15),total=c*unit,need=rand(2,5),price=unit*need,priceOpts=shuffle([price,price+unit,price-unit,price+2*unit]);
+  out.push(qobj("quant","medium",`إذا كان ثمن ${c} أقلام ${total} ريالًا، فكم ثمن ${need} أقلام بالسعر نفسه؟`,priceOpts.map(String),String(price),`سعر القلم ${total} ÷ ${c} = ${unit} ريالات؛ إذن ${need} × ${unit} = ${price}.`));
+  let first=rand(2,9),ratio=rand(2,4),next=first*ratio,seqOpts=shuffle([next,next+first,next-1,next+2]);
+  out.push(qobj("quant","easy",`ما العدد التالي في النمط: ${first}، ${next}، ${next*ratio}، ؟`,seqOpts.map(String),String(next*ratio*ratio),`يتضاعف كل حد بمقدار ${ratio}؛ التالي ${next*ratio*ratio}.`));
+  let l=rand(5,18),w=rand(3,12),per=2*(l+w),perOpts=shuffle([per,per+2,per-2,l*w]);
+  out.push(qobj("quant","medium",`مستطيل طوله ${l} سم وعرضه ${w} سم، فما محيطه؟`,perOpts.map(String),String(per),`المحيط = 2 × (الطول + العرض) = 2 × (${l} + ${w}) = ${per} سم.`));
+  let num=rand(20,90),increase=[10,20,25,50][rand(0,3)],inc=num*(1+increase/100);
+  let incOpts=shuffle([inc,num+increase,num*(1-increase/100),inc+5]);
+  out.push(qobj("quant","hard",`زاد عدد مقداره ${num} بنسبة ${increase}%. فما العدد بعد الزيادة؟`,incOpts.map(String),String(inc),`مقدار الزيادة ${num} × ${increase}%، فيكون الناتج ${inc}.`));
+ }
+ return out;
+}
+function verbalQuestions(){return verbal.map(v=>qobj("verbal","medium",v[0],v[1].split("|"),v[1].split("|")[v[2]],v[3]));}
+function allQuestions(){return [...numericQuestions(),...verbalQuestions()]}
+function show(id){["home","exam","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function start(){
+ config={section:$("section").value,difficulty:$("difficulty").value,count:+$("count").value,minutes:+$("minutes").value};
+ let pool=allQuestions().filter(q=>(config.section==="all"||q.type===config.section)&&(config.difficulty==="mixed"||q.diff===config.difficulty));
+ // Keep the requested count available by relaxing difficulty only if a small category runs short.
+ if(pool.length<config.count)pool=allQuestions().filter(q=>config.section==="all"||q.type===config.section);
+ questions=shuffle(pool).slice(0,config.count);answers={};index=0;remaining=config.minutes*60;startedAt=Date.now();
+ show("exam");render();clearInterval(timer);timer=setInterval(()=>{remaining--;updateTimer();if(remaining<=0)finish(true)},1000);
+}
+function updateTimer(){$("timer").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0")}
+function render(){
+ let q=questions[index];$("counter").textContent=`السؤال ${index+1} من ${questions.length}`;$("kind").textContent=q.type==="quant"?"القسم الكمي":"القسم اللفظي";$("difficultyLabel").textContent={easy:"سهل",medium:"متوسط",hard:"متقدم"}[q.diff];
+ $("question").textContent=q.q;$("options").innerHTML="";
+ q.opts.forEach((op,i)=>{let lab=document.createElement("label");lab.className="option";let inp=document.createElement("input");inp.type="radio";inp.name="ans";inp.checked=answers[index]===op;inp.addEventListener("change",()=>{answers[index]=op;updateProgress()});lab.append(inp,document.createTextNode(op));$("options").append(lab)});
+ $("prev").disabled=index===0;$("next").textContent=index===questions.length-1?"تسليم الاختبار":"التالي";updateProgress();
+}
+function updateProgress(){let n=Object.keys(answers).length;$("answered").textContent=`تمت الإجابة ${n}/${questions.length}`;$("bar").style.width=(n/questions.length*100)+"%"}
+function getHistory(){try{return JSON.parse(localStorage.getItem("qiyasPracticeHistory")||"[]")}catch(e){return []}}
+function saveHistory(entry){let h=getHistory();h.unshift(entry);localStorage.setItem("qiyasPracticeHistory",JSON.stringify(h.slice(0,50)))}
+function finish(timeout=false){
+ clearInterval(timer);let correct=questions.filter((q,i)=>answers[i]===q.ans).length,percent=Math.round(correct/questions.length*100);
+ let qCount=questions.filter(q=>q.type==="quant"),vCount=questions.filter(q=>q.type==="verbal");
+ let qc=questions.filter((q,i)=>q.type==="quant"&&answers[i]===q.ans).length,vc=questions.filter((q,i)=>q.type==="verbal"&&answers[i]===q.ans).length;
+ let entry={date:new Date().toLocaleString("ar-SA"),section:config.section,difficulty:config.difficulty,percent,correct,total:questions.length,qc,qt:qCount.length,vc,vt:vCount.length,duration:Math.round((Date.now()-startedAt)/60000)};
+ saveHistory(entry);show("result");$("score").textContent=percent+"%";$("summary").textContent=`إجابات صحيحة: ${correct} من ${questions.length}. ${timeout?"انتهى الوقت.":""}`;
+ $("breakdown").innerHTML=`<div class="metric"><span class="muted">الكمي</span><strong>${qCount.length?qc+"/"+qCount.length:"—"}</strong></div><div class="metric"><span class="muted">اللفظي</span><strong>${vCount.length?vc+"/"+vCount.length:"—"}</strong></div><div class="metric"><span class="muted">غير المجاب</span><strong>${questions.length-Object.keys(answers).length}</strong></div>`;
+ $("review").innerHTML="";questions.forEach((q,i)=>{let ok=answers[i]===q.ans,el=document.createElement("div");el.className="reviewitem";let title=document.createElement("b");title.textContent=`${i+1}. ${q.q}`;let status=document.createElement("p");status.className=ok?"good":"bad";status.textContent=ok?"إجابة صحيحة":"إجابة خاطئة أو غير مجابة";let chosen=document.createElement("p");chosen.textContent="إجابتك: "+(answers[i]??"لم تجب");let answer=document.createElement("p");answer.textContent="الإجابة الصحيحة: "+q.ans;let exp=document.createElement("p");exp.className="muted";exp.textContent=q.explain;el.append(title,status,chosen,answer,exp);$("review").append(el)});
+}
+function renderHistory(){
+ let h=getHistory(),avg=h.length?Math.round(h.reduce((s,x)=>s+x.percent,0)/h.length):0,best=h.length?Math.max(...h.map(x=>x.percent)):0;
+ $("metrics").innerHTML=`<div class="metric"><span class="muted">عدد المحاولات</span><strong>${h.length}</strong></div><div class="metric"><span class="muted">متوسط الدرجات</span><strong>${avg}%</strong></div><div class="metric"><span class="muted">أفضل نتيجة</span><strong>${best}%</strong></div>`;
+ $("history").innerHTML=h.length?"":"<tr><td colspan='5'>لا توجد محاولات محفوظة حتى الآن.</td></tr>";
+ h.forEach(x=>{let tr=document.createElement("tr");[x.date,({all:"لفظي وكمي",quant:"كمي",verbal:"لفظي"}[x.section]),({mixed:"متنوع",easy:"سهل",medium:"متوسط",hard:"متقدم"}[x.difficulty]),x.percent+"%",x.correct+"/"+x.total].forEach(v=>{let td=document.createElement("td");td.textContent=v;tr.append(td)});$("history").append(tr)});
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));$("practice").classList.toggle("hidden",b.dataset.tab!=="practice");$("stats").classList.toggle("hidden",b.dataset.tab!=="stats");if(b.dataset.tab==="stats")renderHistory()});
+$("start").addEventListener("click", function(event){event.preventDefault();try{start()}catch(error){console.error(error);alert("تعذر بدء الاختبار. أعد تحميل الصفحة وحاول مرة أخرى.")}});$("prev").onclick=()=>{if(index>0){index--;render()}};$("next").onclick=()=>{if(index<questions.length-1){index++;render()}else finish()};
+$("finish").onclick=()=>{if(confirm("هل تريد تسليم الاختبار وعرض النتيجة؟"))finish()};
+$("newTest").onclick=()=>{show("home");document.querySelector('[data-tab="practice"]').click()};
+$("homeBtn").onclick=()=>{show("home");document.querySelector('[data-tab="stats"]').click()};
+$("clearHistory").onclick=()=>{if(confirm("هل تريد حذف جميع النتائج المحفوظة؟")){localStorage.removeItem("qiyasPracticeHistory");renderHistory()}};
+</script></body></html>
